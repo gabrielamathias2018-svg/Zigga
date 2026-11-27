@@ -1,0 +1,6 @@
+{
+  "name": "Brechó Zigga — Moda Vintage & Curadoria Autoral",
+  "description": "Vitrine online do Brechó Zigga: peças únicas selecionadas com medidas reais e pedido direto pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
