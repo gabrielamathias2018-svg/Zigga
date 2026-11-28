@@ -1,4 +1,5 @@
 import boneHollandImg from '../assets/images/bone_holland_clean_1795840575039.jpg';
+import cintoPretoImg from '../assets/images/cinto_preto_clean_1795841671286.jpg';
 
 export type ProductCategory =
   | 'Saias e Shorts'
@@ -519,7 +520,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     color: 'Preto',
     style: 'Punk/Gótico',
     details: 'Fileira dupla de ilhoses metálicos prateados e corrente decorativa.',
-    image: null,
+    image: cintoPretoImg,
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
