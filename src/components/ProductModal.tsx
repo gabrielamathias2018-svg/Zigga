@@ -1,5 +1,12 @@
-import { useEffect } from 'react';
-import { Check, ImagePlus, MessageCircle, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ImagePlus,
+  MessageCircle,
+  X,
+} from 'lucide-react';
 import {
   AVAILABILITY_LABELS,
   buildWhatsAppLink,
@@ -20,6 +27,12 @@ export function ProductModal({
   onClose,
   onAddToCart,
 }: ProductModalProps) {
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [product?.id]);
+
   useEffect(() => {
     if (!product) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -30,6 +43,15 @@ export function ProductModal({
   }, [product, onClose]);
 
   if (!product) return null;
+
+  const gallery =
+    product.images && product.images.length > 0
+      ? product.images
+      : product.image
+        ? [product.image]
+        : [];
+  const currentImage = gallery[photoIndex] ?? null;
+  const hasMultiplePhotos = gallery.length > 1;
 
   const priceText =
     product.price !== null ? formatBRL(product.price) : 'Preço a consultar';
@@ -77,21 +99,86 @@ export function ProductModal({
           <X className="w-5 h-5" />
         </button>
 
-        {/* Left: Product photograph or reserved empty placeholder */}
-        <div className="bg-[#EFEFED] dark:bg-[#222823] aspect-[4/3] md:aspect-auto md:h-full flex items-center justify-center">
-          {product.image ? (
-            <img
-              src={product.image}
-              alt={product.name}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full min-h-[260px] flex flex-col items-center justify-center gap-2 text-[#666660] dark:text-[#A6B0A8] p-8">
-              <div className="w-12 h-12 rounded-md border border-dashed border-black/18 dark:border-white/18 flex items-center justify-center bg-white/60 dark:bg-white/5">
-                <ImagePlus className="w-5 h-5 stroke-[1.5]" aria-hidden="true" />
+        {/* Left: Product photograph gallery or reserved empty placeholder */}
+        <div
+          className={`flex flex-col ${
+            currentImage ? 'bg-white' : 'bg-[#EFEFED] dark:bg-[#222823]'
+          }`}
+        >
+          <div className="relative aspect-[4/3] md:flex-1 w-full overflow-hidden flex items-center justify-center">
+            {currentImage ? (
+              <img
+                src={currentImage}
+                alt={`${product.name}${hasMultiplePhotos ? ` — foto ${photoIndex + 1}` : ''}`}
+                referrerPolicy="no-referrer"
+                className={
+                  product.imageRotate === 90
+                    ? 'w-[75%] h-[133.333%] object-contain rotate-90'
+                    : 'w-full h-full object-contain p-3'
+                }
+              />
+            ) : (
+              <div className="w-full h-full min-h-[260px] flex flex-col items-center justify-center gap-2 text-[#666660] dark:text-[#A6B0A8] p-8">
+                <div className="w-12 h-12 rounded-md border border-dashed border-black/18 dark:border-white/18 flex items-center justify-center bg-white/60 dark:bg-white/5">
+                  <ImagePlus
+                    className="w-5 h-5 stroke-[1.5]"
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="text-xs font-medium">Adicionar foto</span>
               </div>
-              <span className="text-xs font-medium">Adicionar foto</span>
+            )}
+
+            {hasMultiplePhotos && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPhotoIndex(
+                      (prev) => (prev - 1 + gallery.length) % gallery.length
+                    )
+                  }
+                  aria-label="Foto anterior"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#141413] border border-black/10 flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPhotoIndex((prev) => (prev + 1) % gallery.length)
+                  }
+                  aria-label="Próxima foto"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#141413] border border-black/10 flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {hasMultiplePhotos && (
+            <div className="flex items-center justify-center gap-2 p-3 border-t border-black/8 bg-[#F7F7F5] dark:bg-[#191E1A]">
+              {gallery.map((imgSrc, idx) => (
+                <button
+                  key={imgSrc}
+                  type="button"
+                  onClick={() => setPhotoIndex(idx)}
+                  aria-label={`Ver foto ${idx + 1}`}
+                  className={`px-3 py-1.5 rounded text-xs font-medium border transition-colors cursor-pointer ${
+                    photoIndex === idx
+                      ? 'bg-[#141413] dark:bg-[#3A523E] text-white border-transparent'
+                      : 'bg-white dark:bg-[#222823] text-[#52524E] dark:text-[#B3BEB5] border-black/10 dark:border-white/10 hover:text-[#141413] dark:hover:text-white'
+                  }`}
+                >
+                  {product.imageLabels?.[idx] ??
+                    (idx === 0
+                      ? 'Frente'
+                      : idx === 1
+                        ? 'Costas'
+                        : `Foto ${idx + 1}`)}
+                </button>
+              ))}
             </div>
           )}
         </div>

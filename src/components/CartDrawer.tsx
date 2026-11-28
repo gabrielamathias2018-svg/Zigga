@@ -276,13 +276,23 @@ export function CartDrawer({
                     key={item.id}
                     className="flex gap-3.5 bg-white dark:bg-[#191E1A] border border-black/8 dark:border-white/10 rounded-lg p-3"
                   >
-                    <div className="w-20 aspect-[4/3] rounded overflow-hidden bg-[#EFEFED] dark:bg-[#222823] shrink-0 flex items-center justify-center text-[#8E8E87] dark:text-[#7F8981]">
+                    <div
+                      className={`w-20 aspect-[4/3] rounded overflow-hidden shrink-0 flex items-center justify-center text-[#8E8E87] dark:text-[#7F8981] ${
+                        item.image
+                          ? 'bg-white'
+                          : 'bg-[#EFEFED] dark:bg-[#222823]'
+                      }`}
+                    >
                       {item.image ? (
                         <img
                           src={item.image}
                           alt={item.name}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
+                          className={
+                            item.imageRotate === 90
+                              ? 'w-[75%] h-[133.333%] object-contain rotate-90'
+                              : 'w-full h-full object-contain p-1'
+                          }
                         />
                       ) : (
                         <ImagePlus className="w-4 h-4" aria-hidden="true" />

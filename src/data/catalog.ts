@@ -1,3 +1,5 @@
+import boneHollandImg from '../assets/images/bone_holland_clean_1795840575039.jpg';
+
 export type ProductCategory =
   | 'Saias e Shorts'
   | 'Croppeds, Blusas e Bodies'
@@ -29,6 +31,9 @@ export interface Product {
   usageSuggestion?: string;
   details?: string;
   image: string | null;
+  images?: string[];
+  imageLabels?: string[];
+  imageRotate?: 90;
   price: number | null;
   stockQuantity: number | null;
   availability: AvailabilityStatus;
@@ -69,7 +74,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     brand: 'Zara',
     size: 'M',
     color: 'Preto',
-    image: null,
+    image: '/assets/aistudio/Photoroom_20261128_010433_17b1eff0.jpeg',
+    images: [
+      '/assets/aistudio/Photoroom_20261128_010433_17b1eff0.jpeg',
+      '/assets/aistudio/Photoroom_20261128_010535_48268c15.jpeg',
+    ],
+    imageRotate: 90,
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
@@ -81,7 +91,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Saia jeans Hrybella',
     category: 'Saias e Shorts',
     size: '40 (M)',
-    image: null,
+    image: '/assets/aistudio/Photoroom_20261128_011320_2b95937b.jpeg',
+    images: [
+      '/assets/aistudio/Photoroom_20261128_011320_2b95937b.jpeg',
+      '/assets/aistudio/Photoroom_20261128_011357_42e22ad5.jpeg',
+    ],
+    imageRotate: 90,
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
@@ -136,7 +151,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     brand: 'Contatho',
     size: '44',
     composition: '100% algodão',
-    image: null,
+    image: '/assets/aistudio/Photoroom_20261128_011007_dc5082f5.jpeg',
+    images: [
+      '/assets/aistudio/Photoroom_20261128_011007_dc5082f5.jpeg',
+      '/assets/aistudio/Photoroom_20261128_011047_a5a1733a.jpeg',
+    ],
+    imageRotate: 90,
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
@@ -188,7 +208,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Cropped branco de manga longa',
     category: 'Croppeds, Blusas e Bodies',
     size: 'G',
-    image: null,
+    image: '/assets/aistudio/Photoroom_20261128_011703_01cda7cf.jpeg',
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
@@ -463,7 +483,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     size: 'G',
     pieces: 'Saia e camisa',
     color: 'Azul',
-    image: null,
+    image: '/assets/aistudio/Photoroom_20261128_011748_0250ab23.jpeg',
+    images: [
+      '/assets/aistudio/Photoroom_20261128_011748_0250ab23.jpeg',
+      '/assets/aistudio/Photoroom_20261128_014520_e51f5217.jpeg',
+      '/assets/aistudio/Photoroom_20261128_014547_f42cdace.jpeg',
+    ],
+    imageLabels: ['Conjunto', 'Camisa', 'Saia'],
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
@@ -504,7 +530,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     code: '33',
     name: 'Boné Holland',
     category: 'Acessórios',
-    image: null,
+    image: boneHollandImg,
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',

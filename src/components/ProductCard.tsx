@@ -1,4 +1,11 @@
-import { Check, ImagePlus, Plus } from 'lucide-react';
+import { useState } from 'react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ImagePlus,
+  Plus,
+} from 'lucide-react';
 import { AVAILABILITY_LABELS, formatBRL, Product } from '../data/catalog';
 
 interface ProductCardProps {
@@ -14,6 +21,17 @@ export function ProductCard({
   onSelect,
   onAddToCart,
 }: ProductCardProps) {
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  const gallery =
+    product.images && product.images.length > 0
+      ? product.images
+      : product.image
+        ? [product.image]
+        : [];
+  const currentImage = gallery[photoIndex] ?? null;
+  const hasMultiplePhotos = gallery.length > 1;
+
   const isUnavailable = product.availability === 'esgotado';
   const metaItems = [
     product.brand ? `Marca: ${product.brand}` : null,
@@ -23,33 +41,73 @@ export function ProductCard({
   return (
     <article className="group flex flex-col bg-white dark:bg-[#191E1A] border border-black/8 dark:border-white/10 rounded-lg overflow-hidden transition-transform duration-150 ease-out hover:-translate-y-0.5">
       {/* Reserved 4:3 Image Slot */}
-      <button
-        type="button"
-        onClick={() => onSelect(product)}
-        aria-label={`Ver detalhes de ${product.name}`}
-        className="relative aspect-[4/3] w-full bg-[#EFEFED] dark:bg-[#222823] border-b border-black/6 dark:border-white/8 overflow-hidden block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2D3E30] dark:focus-visible:outline-[#9FC0A5]"
+      <div
+        className={`relative aspect-[4/3] w-full border-b border-black/6 dark:border-white/8 overflow-hidden ${
+          currentImage ? 'bg-white' : 'bg-[#EFEFED] dark:bg-[#222823]'
+        }`}
       >
-        {product.image ? (
-          <img
-            src={product.image}
-            alt={product.name}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
-          />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-[#666660] dark:text-[#A6B0A8] p-3 sm:p-6">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-md border border-dashed border-black/18 dark:border-white/18 flex items-center justify-center bg-white/60 dark:bg-white/5">
-              <ImagePlus
-                className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]"
-                aria-hidden="true"
-              />
+        <button
+          type="button"
+          onClick={() => onSelect(product)}
+          aria-label={`Ver detalhes de ${product.name}`}
+          className="w-full h-full flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2D3E30] dark:focus-visible:outline-[#9FC0A5]"
+        >
+          {currentImage ? (
+            <img
+              src={currentImage}
+              alt={product.name}
+              referrerPolicy="no-referrer"
+              className={
+                product.imageRotate === 90
+                  ? 'w-[75%] h-[133.333%] object-contain rotate-90 transition-transform duration-200 ease-out group-hover:scale-[1.02]'
+                  : 'w-full h-full object-contain p-2 transition-transform duration-200 ease-out group-hover:scale-[1.02]'
+              }
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-[#666660] dark:text-[#A6B0A8] p-3 sm:p-6">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-md border border-dashed border-black/18 dark:border-white/18 flex items-center justify-center bg-white/60 dark:bg-white/5">
+                <ImagePlus
+                  className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]"
+                  aria-hidden="true"
+                />
+              </div>
+              <span className="text-[11px] sm:text-xs font-medium tracking-tight">
+                Adicionar foto
+              </span>
             </div>
-            <span className="text-[11px] sm:text-xs font-medium tracking-tight">
-              Adicionar foto
+          )}
+        </button>
+
+        {hasMultiplePhotos && (
+          <>
+            <button
+              type="button"
+              onClick={() =>
+                setPhotoIndex(
+                  (prev) => (prev - 1 + gallery.length) % gallery.length
+                )
+              }
+              aria-label="Foto anterior"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-[#141413] border border-black/10 flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setPhotoIndex((prev) => (prev + 1) % gallery.length)
+              }
+              aria-label="Próxima foto"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-[#141413] border border-black/10 flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <span className="absolute bottom-2 right-2.5 text-[11px] font-medium text-[#52524E] bg-white/90 px-1.5 py-0.5 rounded tabular-nums pointer-events-none">
+              {photoIndex + 1}/{gallery.length}
             </span>
-          </div>
+          </>
         )}
-      </button>
+      </div>
 
       {/* Card Body: Name, Brand & Size only */}
       <div className="flex flex-1 flex-col justify-between p-3 sm:p-5 gap-3 sm:gap-4">
