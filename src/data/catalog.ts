@@ -89,7 +89,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'zg-02',
     code: '02',
-    name: 'Saia jeans Hrybella',
+    name: 'Saia jeans Herybella',
     category: 'Saias e Shorts',
     size: '40 (M)',
     image: '/assets/aistudio/Photoroom_20261128_011320_2b95937b.jpeg',
