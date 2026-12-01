@@ -3,6 +3,8 @@ import cintoPretoImg from '../assets/images/cinto_preto_clean_1795841671286.jpg'
 import vestidoJeansBrancoImg from '../assets/images/vestido_jeans_branco_verde_1796098003987.jpg';
 import vestidoBrancoFrenteImg from '../assets/images/vestido_branco_frente_1796098075454.jpg';
 import vestidoBrancoCostasImg from '../assets/images/vestido_branco_costas_1796098075865.jpg';
+import vestidoFloralFrenteImg from '../assets/images/vestido_floral_frente_1796163635331.jpg';
+import vestidoFloralCostasImg from '../assets/images/vestido_floral_costas_1796163636472.jpg';
 
 export type ProductCategory =
   | 'Saias e Shorts'
@@ -443,7 +445,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     color: 'Amarelo-claro/creme',
     pattern: 'Floral delicada',
     details: 'Babado franzido e tiras nas bordas.',
-    image: null,
+    image: vestidoFloralFrenteImg,
+    images: [vestidoFloralFrenteImg, vestidoFloralCostasImg],
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
