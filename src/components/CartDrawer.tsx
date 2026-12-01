@@ -279,7 +279,7 @@ export function CartDrawer({
                     <div
                       className={`w-20 aspect-[4/3] rounded overflow-hidden shrink-0 flex items-center justify-center text-[#8E8E87] dark:text-[#7F8981] ${
                         item.image
-                          ? 'bg-white'
+                          ? item.imageBgClass ?? 'bg-white'
                           : 'bg-[#EFEFED] dark:bg-[#222823]'
                       }`}
                     >
@@ -291,7 +291,9 @@ export function CartDrawer({
                           className={
                             item.imageRotate === 90
                               ? 'w-[75%] h-[133.333%] object-contain rotate-90'
-                              : 'w-full h-full object-contain p-1'
+                              : item.imageFit === 'cover'
+                                ? 'w-full h-full object-cover'
+                                : 'w-full h-full object-contain'
                           }
                         />
                       ) : (

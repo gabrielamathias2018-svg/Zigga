@@ -43,7 +43,11 @@ export function ProductCard({
       {/* Reserved 4:3 Image Slot */}
       <div
         className={`relative aspect-[4/3] w-full border-b border-black/6 dark:border-white/8 overflow-hidden ${
-          currentImage ? 'bg-white' : 'bg-[#EFEFED] dark:bg-[#222823]'
+          currentImage
+            ? product.imageBgClasses?.[photoIndex] ??
+              product.imageBgClass ??
+              'bg-white'
+            : 'bg-[#EFEFED] dark:bg-[#222823]'
         }`}
       >
         <button
@@ -60,7 +64,9 @@ export function ProductCard({
               className={
                 product.imageRotate === 90
                   ? 'w-[75%] h-[133.333%] object-contain rotate-90 transition-transform duration-200 ease-out group-hover:scale-[1.02]'
-                  : 'w-full h-full object-contain p-2 transition-transform duration-200 ease-out group-hover:scale-[1.02]'
+                  : product.imageFit === 'cover'
+                    ? 'w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]'
+                    : 'w-full h-full object-contain transition-transform duration-200 ease-out group-hover:scale-[1.02]'
               }
             />
           ) : (

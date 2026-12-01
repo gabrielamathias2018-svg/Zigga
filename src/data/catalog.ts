@@ -1,5 +1,8 @@
 import boneHollandImg from '../assets/images/bone_holland_clean_1795840575039.jpg';
 import cintoPretoImg from '../assets/images/cinto_preto_clean_1795841671286.jpg';
+import vestidoJeansBrancoImg from '../assets/images/vestido_jeans_branco_verde_1796098003987.jpg';
+import vestidoBrancoFrenteImg from '../assets/images/vestido_branco_frente_1796098075454.jpg';
+import vestidoBrancoCostasImg from '../assets/images/vestido_branco_costas_1796098075865.jpg';
 
 export type ProductCategory =
   | 'Saias e Shorts'
@@ -35,6 +38,9 @@ export interface Product {
   images?: string[];
   imageLabels?: string[];
   imageRotate?: 90;
+  imageFit?: 'contain' | 'cover';
+  imageBgClass?: string;
+  imageBgClasses?: string[];
   price: number | null;
   stockQuantity: number | null;
   availability: AvailabilityStatus;
@@ -387,7 +393,14 @@ export const INITIAL_PRODUCTS: Product[] = [
     size: 'M',
     composition: '100% poliéster',
     details: 'Aplicações de lantejoulas.',
-    image: null,
+    image: '/assets/aistudio/Photoroom_20261129_181233_853cf17a.jpeg',
+    images: [
+      '/assets/aistudio/Photoroom_20261129_181233_853cf17a.jpeg',
+      '/assets/aistudio/Photoroom_20261201_011225_a3cee0a0.jpeg',
+    ],
+    imageLabels: ['No corpo', 'Detalhes'],
+    imageBgClass: 'bg-[#F1F1F1]',
+    imageBgClasses: ['bg-[#F1F1F1]', 'bg-white'],
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
@@ -468,7 +481,22 @@ export const INITIAL_PRODUCTS: Product[] = [
     category: 'Vestidos',
     size: 'P',
     fit: 'Veste M',
-    image: null,
+    image: vestidoJeansBrancoImg,
+    imageFit: 'cover',
+    price: null,
+    stockQuantity: null,
+    availability: 'nao_definido',
+    published: false,
+  },
+  {
+    id: 'zg-34',
+    code: '34',
+    name: 'Vestido branco',
+    category: 'Vestidos',
+    color: 'Branco',
+    image: vestidoBrancoFrenteImg,
+    images: [vestidoBrancoFrenteImg, vestidoBrancoCostasImg],
+    imageFit: 'cover',
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',

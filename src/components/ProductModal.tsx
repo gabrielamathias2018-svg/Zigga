@@ -102,7 +102,11 @@ export function ProductModal({
         {/* Left: Product photograph gallery or reserved empty placeholder */}
         <div
           className={`flex flex-col ${
-            currentImage ? 'bg-white' : 'bg-[#EFEFED] dark:bg-[#222823]'
+            currentImage
+              ? product.imageBgClasses?.[photoIndex] ??
+                product.imageBgClass ??
+                'bg-white'
+              : 'bg-[#EFEFED] dark:bg-[#222823]'
           }`}
         >
           <div className="relative aspect-[4/3] md:flex-1 w-full overflow-hidden flex items-center justify-center">
@@ -114,7 +118,9 @@ export function ProductModal({
                 className={
                   product.imageRotate === 90
                     ? 'w-[75%] h-[133.333%] object-contain rotate-90'
-                    : 'w-full h-full object-contain p-3'
+                    : product.imageFit === 'cover'
+                      ? 'w-full h-full object-cover'
+                      : 'w-full h-full object-contain'
                 }
               />
             ) : (
