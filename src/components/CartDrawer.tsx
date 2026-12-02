@@ -79,6 +79,7 @@ export function CartDrawer({
       itemLines,
       '',
       totalLine,
+      '*Frete:* A consultar',
       ...(customerName.trim() ? [`*Nome:* ${customerName.trim()}`] : []),
       ...(note.trim() ? [`*Observação:* ${note.trim()}`] : []),
     ];
@@ -205,13 +206,19 @@ export function CartDrawer({
                     </li>
                   ))}
                 </ul>
-                <div className="pt-2 border-t border-black/8 dark:border-white/10 flex justify-between font-semibold text-[#141413] dark:text-[#F2F4F2]">
-                  <span>Total</span>
-                  <span className="tabular-nums">
-                    {confirmedOrder.hasUnpriced && confirmedOrder.total === 0
-                      ? 'A consultar'
-                      : formatBRL(confirmedOrder.total)}
-                  </span>
+                <div className="pt-2 border-t border-black/8 dark:border-white/10 space-y-1">
+                  <div className="flex justify-between font-semibold text-[#141413] dark:text-[#F2F4F2]">
+                    <span>Total</span>
+                    <span className="tabular-nums">
+                      {confirmedOrder.hasUnpriced && confirmedOrder.total === 0
+                        ? 'A consultar'
+                        : formatBRL(confirmedOrder.total)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-xs text-[#666660] dark:text-[#A6B0A8]">
+                    <span>Frete</span>
+                    <span>Consultar frete</span>
+                  </div>
                 </div>
               </div>
 
@@ -355,13 +362,19 @@ export function CartDrawer({
               </div>
 
               <div className="bg-white dark:bg-[#191E1A] border border-black/8 dark:border-white/10 rounded-lg p-4 space-y-4">
-                <div className="flex justify-between font-semibold text-[#141413] dark:text-[#F2F4F2] text-base">
-                  <span>Total</span>
-                  <span className="tabular-nums">
-                    {hasUnpriced && total === 0
-                      ? 'A consultar'
-                      : formatBRL(total)}
-                  </span>
+                <div className="space-y-1">
+                  <div className="flex justify-between font-semibold text-[#141413] dark:text-[#F2F4F2] text-base">
+                    <span>Total</span>
+                    <span className="tabular-nums">
+                      {hasUnpriced && total === 0
+                        ? 'A consultar'
+                        : formatBRL(total)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-xs text-[#666660] dark:text-[#A6B0A8]">
+                    <span>Frete</span>
+                    <span>Consultar frete</span>
+                  </div>
                 </div>
 
                 {draftOrder && (

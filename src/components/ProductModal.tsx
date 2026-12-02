@@ -59,7 +59,7 @@ export function ProductModal({
   const singlePieceWhatsAppUrl = buildWhatsAppLink(
     `Olá, Brechó Zigga! Tenho interesse na peça *${product.code}. ${product.name}*${
       product.size ? ` (Tam. ${product.size})` : ''
-    } — ${priceText}. Ela está disponível?`
+    } — ${priceText}${product.price !== null ? ' (+ consultar frete)' : ''}. Ela está disponível?`
   );
 
   const specs: { label: string; value?: string }[] = [
@@ -212,11 +212,18 @@ export function ProductModal({
             </h2>
 
             <div className="flex items-baseline justify-between gap-3">
-              <p className="text-2xl font-semibold text-[#141413] dark:text-[#F2F4F2] tabular-nums">
-                {product.price !== null
-                  ? formatBRL(product.price)
-                  : 'Preço a consultar'}
-              </p>
+              <div>
+                <p className="text-2xl font-semibold text-[#141413] dark:text-[#F2F4F2] tabular-nums">
+                  {product.price !== null
+                    ? formatBRL(product.price)
+                    : 'Preço a consultar'}
+                </p>
+                {product.price !== null && (
+                  <p className="text-xs text-[#666660] dark:text-[#A6B0A8] mt-0.5">
+                    Consultar frete
+                  </p>
+                )}
+              </div>
               {product.availability !== 'nao_definido' && (
                 <span className="text-xs text-[#666660] dark:text-[#A6B0A8] tabular-nums">
                   {AVAILABILITY_LABELS[product.availability]}

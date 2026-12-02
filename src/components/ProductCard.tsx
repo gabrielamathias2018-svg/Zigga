@@ -143,6 +143,11 @@ export function ProductCard({
                 ? formatBRL(product.price)
                 : 'A consultar'}
             </p>
+            {product.price !== null && (
+              <p className="text-[11px] text-[#666660] dark:text-[#A6B0A8] truncate">
+                Consultar frete
+              </p>
+            )}
             {product.availability !== 'nao_definido' && (
               <p className="text-[11px] text-[#666660] dark:text-[#A6B0A8] tabular-nums truncate">
                 {AVAILABILITY_LABELS[product.availability]}
