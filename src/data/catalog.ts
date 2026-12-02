@@ -5,6 +5,10 @@ import vestidoBrancoFrenteImg from '../assets/images/vestido_branco_frente_17960
 import vestidoBrancoCostasImg from '../assets/images/vestido_branco_costas_1796098075865.jpg';
 import vestidoFloralFrenteImg from '../assets/images/vestido_floral_frente_1796163635331.jpg';
 import vestidoFloralCostasImg from '../assets/images/vestido_floral_costas_1796163636472.jpg';
+import vestidoRendadoFrenteImg from '../assets/images/vestido_rendado_frente_1796171211357.jpg';
+import vestidoRendadoCostasImg from '../assets/images/vestido_rendado_costas_1796171210764.jpg';
+import vestidoOffwhiteFrenteImg from '../assets/images/vestido_offwhite_frente_1796171427589.jpg';
+import vestidoOffwhiteCostasImg from '../assets/images/vestido_offwhite_costas_1796171430379.jpg';
 
 export type ProductCategory =
   | 'Saias e Shorts'
@@ -470,7 +474,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Vestido rendado vermelho',
     category: 'Vestidos',
     size: 'G',
-    image: null,
+    image: vestidoRendadoFrenteImg,
+    images: [vestidoRendadoFrenteImg, vestidoRendadoCostasImg],
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
@@ -499,6 +504,19 @@ export const INITIAL_PRODUCTS: Product[] = [
     image: vestidoBrancoFrenteImg,
     images: [vestidoBrancoFrenteImg, vestidoBrancoCostasImg],
     imageFit: 'cover',
+    price: null,
+    stockQuantity: null,
+    availability: 'nao_definido',
+    published: false,
+  },
+  {
+    id: 'zg-35',
+    code: '35',
+    name: 'Vestido rendado off-white',
+    category: 'Vestidos',
+    size: 'M',
+    image: vestidoOffwhiteFrenteImg,
+    images: [vestidoOffwhiteFrenteImg, vestidoOffwhiteCostasImg],
     price: null,
     stockQuantity: null,
     availability: 'nao_definido',
